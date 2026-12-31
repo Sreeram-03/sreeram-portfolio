@@ -22,7 +22,6 @@ export class App implements OnInit {
   private readonly themeService = inject(ThemeService);
   private readonly portfolio = inject(PortfolioService);
 
-  private rafPending = false;
   private scrollRafPending = false;
 
   readonly meta = this.portfolio.meta;
@@ -57,24 +56,5 @@ export class App implements OnInit {
       this.showScrollTop.set(window.scrollY > 300);
       this.scrollRafPending = false;
     });
-  }
-
-  @HostListener('document:pointermove', ['$event'])
-  onPointerMove(event: PointerEvent): void {
-    if (!isPlatformBrowser(this.platformId) || this.rafPending) return;
-
-    this.rafPending = true;
-    requestAnimationFrame(() => {
-      document.documentElement.style.setProperty('--mouse-x', `${event.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${event.clientY}px`);
-      this.rafPending = false;
-    });
-  }
-
-  @HostListener('document:pointerleave')
-  onPointerLeave(): void {
-    if (!isPlatformBrowser(this.platformId)) return;
-    document.documentElement.style.setProperty('--mouse-x', '-500px');
-    document.documentElement.style.setProperty('--mouse-y', '-500px');
   }
 }

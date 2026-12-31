@@ -173,14 +173,13 @@ h2 {
     line-height: 1.65;
   }
 }
-
+/* Replace the .timeline block in work-log.scss with this: */
 .timeline {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding-left: 28px;
-  overflow: hidden;
 
   /* Base vertical rail */
   &::before {
@@ -192,38 +191,8 @@ h2 {
     width: 1.5px;
     background: var(--line);
   }
-
-  /* Traveling telemetry packet pulse */
-  &::after {
-    content: '';
-    position: absolute;
-    left: 4.5px;
-    top: 24px;
-    width: 2.5px;
-    height: 56px;
-    border-radius: 2px;
-    background: linear-gradient(180deg, transparent, var(--cyan), var(--accent), transparent);
-    animation: timeline-pulse 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    pointer-events: none;
-  }
 }
 
-@keyframes timeline-pulse {
-  0% {
-    transform: translateY(-20px);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(680px);
-    opacity: 0;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .timeline::after {

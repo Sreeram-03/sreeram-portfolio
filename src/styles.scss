@@ -73,6 +73,56 @@ body {
     background: var(--line);
     border-radius: 4px;
   }
+
+  /* Interactive Blueprint Grid Reveal under cursor */
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(
+      240px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      #000 0%,
+      rgba(0, 0, 0, 0.45) 45%,
+      transparent 75%
+    );
+    mask-image: radial-gradient(
+      240px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      #000 0%,
+      rgba(0, 0, 0, 0.45) 45%,
+      transparent 75%
+    );
+  }
+
+  /* Ambient pointer highlighter glow */
+  &::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: radial-gradient(
+      260px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      rgba(250, 204, 21, 0.14),
+      rgba(250, 204, 21, 0.04) 45%,
+      transparent 75%
+    );
+    transition: opacity 0.2s ease;
+  }
+}
+
+[data-theme='light'] body::after {
+  background: radial-gradient(
+    260px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+    rgba(250, 204, 21, 0.28),
+    rgba(250, 204, 21, 0.08) 45%,
+    transparent 75%
+  );
 }
 
 ::selection {
@@ -99,73 +149,17 @@ a {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
-/* Interactive Blueprint Grid Reveal under cursor */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 26%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(
-    240px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    #000 0%,
-    rgba(0, 0, 0, 0.45) 45%,
-    transparent 75%
-  );
-  mask-image: radial-gradient(
-    240px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    #000 0%,
-    rgba(0, 0, 0, 0.45) 45%,
-    transparent 75%
-  );
-}
-
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  body::before {
-    display: none;
-  }
-}
-
-/* Ambient pointer highlighter glow */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  background: radial-gradient(
-    260px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    rgba(250, 204, 21, 0.14),
-    rgba(250, 204, 21, 0.04) 45%,
-    transparent 75%
-  );
-  transition: opacity 0.2s ease;
-}
-
-/* Slightly stronger warm highlighter tint in light mode */
-[data-theme='light'] body::after {
-  background: radial-gradient(
-    260px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
-    rgba(250, 204, 21, 0.28),
-    rgba(250, 204, 21, 0.08) 45%,
-    transparent 75%
-  );
-}
-
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  body::after {
-    display: none;
-  }
-}
-
 
 @media (max-width: 600px) {
   .container {
     width: calc(100% - 32px);
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    display: none;
   }
 }
 
