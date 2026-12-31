@@ -1,6 +1,6 @@
 [build]
   command = "npm run build"
-  publish = "dist/<your-project-name>/browser"
+  publish = "dist/sreeram-portfolio/browser"
 
 [[redirects]]
   from = "/*"
