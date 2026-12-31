@@ -1,0 +1,48 @@
+@if (isOpen()) {
+  <div class="palette-backdrop" (click)="close()" role="presentation">
+    <div
+      class="palette-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Command palette"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="palette-header">
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <input
+          #searchInput
+          type="text"
+          [value]="query()"
+          (input)="onSearch($event)"
+          placeholder="Type a command or search (e.g. resume, stack, email)..."
+          aria-label="Search commands"
+        />
+        <button type="button" class="esc-hint" (click)="close()" aria-label="Close command palette">
+          ESC
+        </button>
+      </div>
+
+      <ul class="palette-list" role="listbox">
+        @for (cmd of filteredCommands(); track cmd.id; let i = $index) {
+          <li
+            role="option"
+            [attr.aria-selected]="selectedIndex() === i"
+            [class.active]="selectedIndex() === i"
+            (mouseenter)="selectedIndex.set(i)"
+            (click)="execute(cmd)"
+          >
+            <div class="cmd-left">
+              <span class="cmd-category">{{ cmd.category }}</span>
+              <span class="cmd-label">{{ cmd.label }}</span>
+            </div>
+            @if (cmd.shortcut) {
+              <kbd class="cmd-shortcut">{{ cmd.shortcut }}</kbd>
+            }
+          </li>
+        } @empty {
+          <li class="empty-state">No matching commands for "{{ query() }}"</li>
+        }
+      </ul>
+    </div>
+  </div>
+}

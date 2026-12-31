@@ -1,0 +1,58 @@
+<div class="console" role="group" aria-label="Interactive developer API console">
+  <!-- Console header -->
+  <div class="console-bar">
+    <div class="lights" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <span class="console-title">developer-api</span>
+    <span class="console-version">v1.0</span>
+    <button
+      type="button"
+      class="copy-btn"
+      [class.copied]="copied()"
+      (click)="copyResponse()"
+      [attr.aria-label]="copied() ? 'Response copied' : 'Copy JSON response'"
+    >
+      {{ copied() ? '✓ copied' : 'copy' }}
+    </button>
+  </div>
+
+  <!-- Request information -->
+  <div class="req">
+    <span class="verb">GET</span>
+    <span class="mono">{{ current().path }}</span>
+    <span class="status">
+      <span class="status-dot"></span>
+      200 OK
+    </span>
+  </div>
+
+  <!-- Endpoint tabs -->
+  <div class="eps" role="tablist" aria-label="Developer API endpoints">
+    @for (ep of endpoints(); track ep.key) {
+      <button
+        type="button"
+        role="tab"
+        [attr.id]="'tab-' + ep.key"
+        [attr.aria-selected]="activeTab() === ep.key"
+        [attr.aria-controls]="'api-response'"
+        [class.active]="activeTab() === ep.key"
+        (click)="selectTab(ep.key)"
+      >
+        {{ ep.label }}
+      </button>
+    }
+  </div>
+
+  <!-- JSON response -->
+  <pre
+    id="api-response"
+    role="tabpanel"
+    [attr.aria-labelledby]="'tab-' + activeTab()"
+    aria-live="polite"
+    aria-label="API JSON response"
+    [innerHTML]="highlightedJson()"
+  ></pre>
+</div>

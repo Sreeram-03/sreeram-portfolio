@@ -1,0 +1,47 @@
+<section id="education" aria-labelledby="education-heading">
+  <div class="eyebrow">&lt;education /&gt;</div>
+  <h2 id="education-heading">Education and credentials</h2>
+
+  <div class="cols">
+    @for (col of columns(); track col.heading) {
+      <article class="card">
+        <h3>
+          <span class="cat-icon" aria-hidden="true">
+            @switch (col.icon) {
+              @case ('degree') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+                </svg>
+              }
+              @case ('internship') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              }
+              @case ('awards') {
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              }
+            }
+          </span>
+          <span>{{ col.heading }}</span>
+        </h3>
+        <ul>
+          @for (item of col.items; track item.title) {
+            <li>
+              <b>{{ item.title }}</b>
+              <span>{{ item.detail }}</span>
+              @if (item.meta) {
+                <span class="mono">{{ item.meta }}</span>
+              }
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,67 @@
+<header class="site-header" [class.scrolled]="isScrolled()">
+  <div class="container">
+    <nav aria-label="Primary">
+      <a class="brand" href="#top" (click)="onSelect('top')">
+        <span class="bracket">&lt;</span>{{ brandName() }}<span class="dot">.</span>{{ brandTld()
+        }}<span class="bracket"> /&gt;</span>
+      </a>
+
+      <div class="nav-controls">
+        <ul id="navlinks" [class.open]="menuOpen()">
+          @for (item of navItems(); track item.id) {
+            <li>
+              <a
+                [href]="'#' + item.id"
+                [class.active]="activeSection() === item.id"
+                (click)="onSelect(item.id)"
+              >
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+
+        <button
+          class="theme-btn has-tooltip"
+          type="button"
+          (click)="openPalette.emit()"
+          [attr.aria-label]="'Open command palette (' + shortcutLabel() + ')'"
+          [attr.data-tooltip]="'Command Palette (' + shortcutLabel() + ')'"
+        >
+          {{ shortcutLabel() }}
+        </button>
+
+        <button
+          class="theme-btn has-tooltip"
+          type="button"
+          (click)="toggleTheme()"
+          [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          [attr.data-tooltip]="
+            theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+          "
+        >
+          {{ theme() === 'dark' ? '☀ light' : '☾ dark' }}
+        </button>
+
+        <button
+          class="menu-btn"
+          type="button"
+          [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="navlinks"
+          (click)="toggleMenu()"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div
+    class="scroll-progress"
+    aria-hidden="true"
+    [style.transform]="'scaleX(' + scrollProgress() + ')'"
+  ></div>
+</header>

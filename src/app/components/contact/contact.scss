@@ -1,0 +1,120 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+section {
+  padding: 64px 0 56px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+  transition: border-color 0.2s ease;
+}
+
+.eyebrow {
+  font: 500 13px var(--mono);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+
+.sub {
+  color: var(--dim);
+  max-width: 60ch;
+  margin: 0 0 32px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    font: 500 14px var(--mono);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.15s ease,
+      color 0.15s ease,
+      transform 0.15s ease;
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    &:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+
+      .icon {
+        transform: translateY(-1px);
+      }
+    }
+
+    &.copied {
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  section {
+    padding: 48px 0 40px;
+  }
+
+  .sub {
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+
+    .btn {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section,
+  .contact .btn,
+  .contact .btn .icon {
+    transition: none;
+  }
+}

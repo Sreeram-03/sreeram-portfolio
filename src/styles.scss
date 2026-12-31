@@ -1,1 +1,99 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://googleapis.com');
+
+:root {
+  --bg: #0a0e17;
+  --header-bg: rgba(10, 14, 23, 0.88);
+  --panel: #111826;
+  --line: #212d42;
+  --grid-line: rgba(33, 45, 66, 0.25);
+  --text: #e2e8f5;
+  --dim: #8896b0;
+  --accent: #34d399;
+  --cyan: #38bdf8;
+  --ok: #34d399;
+  --display: 'Bricolage Grotesque', sans-serif;
+  --body: 'IBM Plex Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f8fafc;
+  --header-bg: rgba(248, 250, 252, 0.88);
+  --panel: #ffffff;
+  --line: #cbd5e1;
+  --grid-line: rgba(203, 213, 225, 0.45);
+  --text: #0f172a;
+  --dim: #475569;
+  --accent: #059669;
+  --cyan: #0284c7;
+  --ok: #059669;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  color: var(--text);
+  font-family: var(--body);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+::selection {
+  background: var(--cyan);
+  color: #07131f;
+}
+
+[data-theme='light'] ::selection {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.container {
+  width: min(1040px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
+  }
+}

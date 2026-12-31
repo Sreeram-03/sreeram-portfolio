@@ -1,0 +1,132 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+section {
+  padding: 64px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 72px;
+  transition: border-color 0.2s ease;
+}
+
+.eyebrow {
+  font: 500 13px var(--mono);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin: 0;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.card {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font: 600 15px var(--mono);
+    color: var(--text);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  li {
+    color: var(--dim);
+    font-size: 14px;
+    line-height: 1.55;
+
+    b {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .mono {
+      display: block;
+      font: 500 12px var(--mono);
+      color: var(--accent);
+      margin-top: 3px;
+    }
+  }
+}
+
+:host-context([data-theme='light']) .card {
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
+}
+
+.cat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  color: var(--accent);
+  flex-shrink: 0;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  section {
+    padding: 48px 0;
+  }
+
+  .cols {
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section,
+  .card {
+    transition: none;
+  }
+}
