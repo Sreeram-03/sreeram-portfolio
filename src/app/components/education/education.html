@@ -1,10 +1,10 @@
 <section id="education" aria-labelledby="education-heading">
-  <div class="eyebrow">&lt;education /&gt;</div>
-  <h2 id="education-heading">Education and credentials</h2>
+  <div class="eyebrow" appReveal>&lt;education /&gt;</div>
+  <h2 id="education-heading" [appReveal]="60">Education and credentials</h2>
 
   <div class="cols">
-    @for (col of columns(); track col.heading) {
-      <article class="card">
+    @for (col of columns(); track col.heading; let i = $index) {
+      <article class="card" [appReveal]="i * 90">
         <h3>
           <span class="cat-icon" aria-hidden="true">
             @switch (col.icon) {

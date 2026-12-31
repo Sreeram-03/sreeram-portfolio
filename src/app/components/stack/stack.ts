@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { PortfolioService } from '../../../services/portfolio';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 
 interface StackCategoryView {
@@ -12,6 +13,7 @@ interface StackCategoryView {
 @Component({
   selector: 'app-stack',
   standalone: true,
+  imports:[RevealDirective],
   templateUrl: './stack.html',
   styleUrl: './stack.scss',
 })

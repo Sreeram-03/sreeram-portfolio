@@ -1,9 +1,9 @@
 <section id="contact" aria-labelledby="contact-heading">
-  <div class="eyebrow">&lt;contact /&gt;</div>
-  <h2 id="contact-heading">Let's talk</h2>
-  <p class="sub">The quickest way to reach me is email or LinkedIn.</p>
+  <div class="eyebrow" appReveal>&lt;contact /&gt;</div>
+  <h2 id="contact-heading" [appReveal]="60">Let's talk</h2>
+  <p class="sub" [appReveal]="120">The quickest way to reach me is email or LinkedIn.</p>
 
-  <div class="contact">
+  <div class="contact" [appReveal]="180">
     <button
       class="btn primary"
       [class.copied]="copied()"

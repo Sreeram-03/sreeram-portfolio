@@ -9,11 +9,12 @@ import { Education } from './components/education/education';
 import { Contact } from './components/contact/contact';
 import { PortfolioService } from '../services/portfolio';
 import { ThemeService } from '../services/theme';
+import { CodeCursor } from './components/code-cursor/code-cursor';
 
 
 @Component({
   selector: 'app-root',
-  imports: [Navbar, CommandPalette, Hero, Stack, WorkLog, Education, Contact],
+  imports: [Navbar, CommandPalette, Hero, Stack, WorkLog, Education, Contact, CodeCursor],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

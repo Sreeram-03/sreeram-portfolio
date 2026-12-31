@@ -1,11 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
 import { PortfolioService } from '../../../services/portfolio';
 import { ClipboardService } from '../../../services/clipboard';
-
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
+  imports: [RevealDirective],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })

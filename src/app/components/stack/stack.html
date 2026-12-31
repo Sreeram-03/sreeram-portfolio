@@ -1,11 +1,13 @@
 <section id="stack" aria-labelledby="stack-heading">
-  <div class="eyebrow">&lt;stack /&gt;</div>
-  <h2 id="stack-heading">What I work with</h2>
-  <p class="sub">My technical skills across frontend architecture, .NET APIs, databases, and automation.</p>
+  <div class="eyebrow" appReveal>&lt;stack /&gt;</div>
+  <h2 id="stack-heading" [appReveal]="60">What I work with</h2>
+  <p class="sub" [appReveal]="120">
+    My technical skills across frontend architecture, .NET APIs, databases, and automation.
+  </p>
 
   <div class="stack">
-    @for (group of categories(); track group.title) {
-      <article class="card">
+    @for (group of categories(); track group.title; let i = $index) {
+      <article class="card" [appReveal]="i * 75">
         <h3>
           <span class="cat-icon" [innerHTML]="group.iconSvg" aria-hidden="true"></span>
           <span>{{ group.title }}</span>

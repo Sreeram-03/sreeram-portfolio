@@ -1,0 +1,51 @@
+  html.cc-on,
+    html.cc-on * {
+      cursor: none !important;
+    }
+    html.cc-on :is(input, textarea, [contenteditable]) {
+      cursor: text !important;
+    }
+    .cc-dot,
+    .cc-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10000;
+      pointer-events: none;
+      opacity: 0;
+      color: var(--accent, #34d399);
+    }
+    html.cc-on :is(.cc-dot, .cc-frame) {
+      opacity: 1;
+    }
+    .cc-dot {
+      width: 8px;
+      height: 8px;
+      margin: -4px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .cc-frame {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 34px;
+      height: 34px;
+      margin: -17px;
+      font: 700 16px var(--mono, 'JetBrains Mono', monospace);
+    }
+    .cc-frame span {
+      transition: transform 0.2s;
+    }
+    .cc-frame.is-link {
+      color: var(--cyan, #38bdf8);
+    }
+    .cc-frame.is-link span:first-child {
+      transform: translateX(-10px) scale(1.3);
+    }
+    .cc-frame.is-link span:last-child {
+      transform: translateX(10px) scale(1.3);
+    }
+    .cc-frame.is-down span {
+      transform: none;
+    }

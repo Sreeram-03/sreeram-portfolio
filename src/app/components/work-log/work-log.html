@@ -1,11 +1,11 @@
 <section id="experience" aria-labelledby="work-log-heading">
-  <div class="eyebrow">&lt;experience /&gt;</div>
-  <h2 id="work-log-heading">Work log</h2>
+  <div class="eyebrow" appReveal>&lt;experience /&gt;</div>
+  <h2 id="work-log-heading" [appReveal]="60">Work log</h2>
 
   <div class="roles-wrapper">
     @for (role of roles(); track role.company + role.title) {
       <div class="role-group">
-        <div class="role">
+        <div class="role" [appReveal]="100">
           <span>
             <strong>{{ role.title }}</strong> · {{ role.company }} · {{ role.location }}
           </span>
@@ -13,8 +13,8 @@
         </div>
 
         <div class="timeline">
-          @for (entry of role.entries; track entry.title) {
-            <div class="timeline-row">
+          @for (entry of role.entries; track entry.title; let i = $index) {
+            <div class="timeline-row" [appReveal]="i * 75">
               <span class="node" aria-hidden="true"></span>
 
               <article class="entry-card">
