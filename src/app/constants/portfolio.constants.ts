@@ -146,6 +146,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       period: 'Nov 2024 – present',
       entries: [
         {
+          metric: '13→21',
           type: 'feat(migration)',
           scope: 'angular 13 → 21 · 11-app mfe',
           title: 'Legacy-to-Modern Angular 21 & Micro Frontend Modernization',
@@ -153,6 +154,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
             'Single-handedly rewrote a 10-year-old legacy application from Angular 13 to Angular 21 with PrimeNG in 6 months, and led upgrades across 5+ apps within an 11-application Micro Frontend ecosystem using Standalone Components and Signals.',
         },
         {
+          metric: 'lazy',
           type: 'perf(ui)',
           scope: 'lazy loading · main.js',
           title: 'Drastic main.js Bundle Reduction & UI Speedup',
@@ -160,6 +162,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
             'Implemented route-level lazy loading, dynamic imports, and code splitting across micro frontend modules, drastically reducing main.js bundle sizes and accelerating initial page load times.',
         },
         {
+          metric: '6→10',
           type: 'feat(backend)',
           scope: '.net 6 → .net 10 · xunit · jmeter',
           title: '.NET 10 Microservices Migration & Webhook Load Testing',
@@ -167,6 +170,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
             'Migrated Control Tower microservices from .NET 6 to .NET 10 and modernized legacy test suites to SDK-style xUnit, updating NuGet dependencies, integrating RabbitMQ and webhooks, load-testing webhook throughput with JMeter, and achieving 95% unit test coverage.',
         },
         {
+          metric: '30–40%',
           type: 'perf(api)',
           scope: 'dapper · oracle pl/sql · control tower',
           title: '30%–40% Faster API Latency & Control Tower Search',
@@ -174,6 +178,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
             'Reduced critical search and tracking API response times by 30%–40% via MiniProfiler profiling, Dapper data access optimization, Oracle stored procedure tuning, and RxJS caching—powering high-speed Control Tower shipment filtering across Truckload, LTL, Intermodal, and Parcel.',
         },
         {
+          metric: '85–95%',
           type: 'ci(quality)',
           scope: '85%–95% ut · sonarqube · gocd · copilot',
           title: 'Quality Gates & AI-Assisted CI/CD Auto-Remediation',
@@ -181,6 +186,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
             'Enforced Husky pre-commit checks, SonarQube quality gates, and 85%–95% unit test coverage (Vitest, Jasmine, xUnit) across GoCD pipelines, leveraging GitHub Copilot workflows to rapidly diagnose and patch build, lint, and test failures prior to re-deployment.',
         },
         {
+          metric: '5+ langs',
           type: 'feat(i18n)',
           scope: 'node.js · puppeteer · 5+ languages',
           title: 'Automated ngx-translate Localization CLI Pipeline',
@@ -188,6 +194,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
             'Built a custom Node.js and Puppeteer CLI tool that scans Angular templates and TypeScript files for ngx-translate keys, auto-translating and cross-syncing JSON locale files across 5+ languages with retry validation to eliminate manual effort.',
         },
         {
+          metric: '400+ SLA',
           type: 'ship(release)',
           scope: '15+ releases · 400+ snow · 3-star award',
           title: 'Production Delivery, SLA Support & Recognition',
@@ -203,6 +210,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       period: 'Feb 2024 – Aug 2024',
       entries: [
         {
+          metric: 'SIP A/V',
           type: 'feat(comms)',
           scope: 'sip · react · node.js · linux',
           title: 'Real-Time Audio/Video Communication & SIP Integration',
@@ -212,6 +220,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       ],
     },
   ],
+
 
   educationColumns: [
     {

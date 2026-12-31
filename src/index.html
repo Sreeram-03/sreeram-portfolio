@@ -11,10 +11,30 @@
     />
     <meta
       name="keywords"
-      content="Sreeram S, Software Developer, Angular Developer, .NET Developer, Full-Stack Engineer, Micro Frontends, Microservices, Oracle SQL, Chennai"
+      content="Sreeram S, Software Developer, Angular Developer, .NET Developer, Full-Stack Engineer, Micro Frontends, Microservices, Oracle SQL, Keycloak, Yellowfin BI, Chennai"
     />
     <meta name="author" content="Sreeram S" />
-    <meta name="theme-color" content="#0b0d12" />
+    <meta name="theme-color" content="#0a0e17" />
+
+    <!-- Google Fonts: Archivo (400, 700, 900) & JetBrains Mono (400, 700) -->
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before Angular hydrates -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme =
+            saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- OpenGraph / LinkedIn / WhatsApp Preview -->
     <meta property="og:type" content="website" />
@@ -34,7 +54,6 @@
     />
 
     <!-- Custom S. Developer Logo Favicon -->
-    <!-- Custom S. Developer Logo Favicon (Large Bold S.) -->
     <link
       rel="icon"
       type="image/svg+xml"

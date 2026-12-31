@@ -12,18 +12,23 @@
           <span>{{ role.period }}</span>
         </div>
 
-        <div class="log">
+        <div class="timeline">
           @for (entry of role.entries; track entry.title) {
-            <article class="entry">
-              <div class="type">
-                {{ entry.type }}
-                <small>{{ entry.scope }}</small>
-              </div>
-              <div>
-                <h3>{{ entry.title }}</h3>
-                <p>{{ entry.description }}</p>
-              </div>
-            </article>
+            <div class="timeline-row">
+              <span class="node" aria-hidden="true"></span>
+
+              <article class="entry-card">
+                <div class="metric-col">
+                  <span class="metric">{{ entry.metric }}</span>
+                  <span class="type">{{ entry.type }}</span>
+                </div>
+
+                <div class="content-col">
+                  <h3>{{ entry.title }}</h3>
+                  <p>{{ entry.description }}</p>
+                </div>
+              </article>
+            </div>
           }
         </div>
       </div>

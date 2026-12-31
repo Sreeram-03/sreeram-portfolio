@@ -21,6 +21,7 @@ export interface StackCategoryRaw {
 }
 
 export interface LogEntry {
+  metric: string;
   type: string;
   scope: string;
   title: string;
